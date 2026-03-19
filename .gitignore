@@ -8,3 +8,7 @@
 /docker/db/init/
 /docker/db/data/
 /.idea
+/html/ca-bundle-master/
+/html/glicko2/
+/html/tweet/
+/html/twitteroauth/
