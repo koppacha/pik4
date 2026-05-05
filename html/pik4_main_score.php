@@ -309,7 +309,7 @@ while ($row = mysqli_fetch_assoc($result) ){
 		$egg_sql = "SELECT * FROM `user` WHERE `user_name` = '$egg_user_name' ORDER BY `user_name` DESC";
 		$egg_result = mysqli_query($mysqlconn, $egg_sql);
 		if (!$egg_result) {
-			die('<br>Error '.__LINE__.'：クエリの取得に失敗.'.mysql_error());
+			die('<br>Error '.__LINE__.'：クエリの取得に失敗.'.mysqli_error($mysqlconn));
 		}
 		while ($egg_row = mysqli_fetch_assoc($egg_result) ){
 			$get_egg = $egg_row["egg"];
@@ -364,7 +364,7 @@ while ($row = mysqli_fetch_assoc($result) ){
 	}
 	$sub_result = mysqli_query($mysqlconn, $sub_sql);
 	if (!$sub_result) {
-		die('<br>Error '.__LINE__.'：クエリの取得に失敗.'.mysql_error());
+		die('<br>Error '.__LINE__.'：クエリの取得に失敗.'.mysqli_error($mysqlconn));
 	}
 	$sub_row = mysqli_fetch_assoc($sub_result);
 	if ($compare_special == 1){
@@ -1094,7 +1094,7 @@ while ($row = mysqli_fetch_assoc($result) ){
 	$pin_sql = "SELECT * FROM `stage_title` WHERE `stage_id` = '$sub_stage_id'";
 	$pin_result = mysqli_query($mysqlconn, $pin_sql);
 	if (!$pin_result) {
-		die('<br>Error '.__LINE__.'：クエリの取得に失敗.'.mysql_error());
+		die('<br>Error '.__LINE__.'：クエリの取得に失敗.'.mysqli_error($mysqlconn));
 	}
 	$pin_row = mysqli_fetch_assoc($pin_result);
 	$q = 1;
@@ -1196,7 +1196,7 @@ while ($row = mysqli_fetch_assoc($result) ){
 		$sql = "SELECT * FROM `ranking` WHERE `stage_id` in($limited_stage_implode) AND `log` = 0 AND `user_name` = '$user_name' ORDER BY `stage_id` DESC";
 			$pc_comment_result = mysqli_query($mysqlconn, $sql);
 			if (!$pc_comment_result) {
-				die('<br>Error '.__LINE__.'：クエリの取得に失敗.'.mysql_error());
+				die('<br>Error '.__LINE__.'：クエリの取得に失敗.'.mysqli_error($mysqlconn));
 			}
 		while ($pc_comment_row = mysqli_fetch_assoc($pc_comment_result) ){
 			echo '<tr><td style="width:70%;border-left:none;padding:0;"><A href="./'.$pc_comment_row["stage_id"].'">'.$array_stage_title[$pc_comment_row["stage_id"]].'</A></td><td style="width:30%;padding:0;">'.$pc_comment_row["score"].$score_tale.'</A></td></tr>'."\n" ;
@@ -1762,7 +1762,7 @@ if($secret_mode){
 		$compare_sql = "SELECT * FROM `user` ORDER BY `total_rps` DESC";
 		$compare_result = mysqli_query($mysqlconn, $compare_sql);
 			if (!$compare_result) {
-				die('<br>Error '.__LINE__.'：クエリの取得に失敗.'.mysql_error());
+				die('<br>Error '.__LINE__.'：クエリの取得に失敗.'.mysqli_error($mysqlconn));
 			}
 		while ($compare_row = mysqli_fetch_assoc($compare_result) ){
 			$select_user = $compare_row["user_name"];

@@ -25,7 +25,7 @@
 				$sql = "SELECT * FROM `ranking` WHERE `stage_id` = $get_limstage AND `log` = 0 AND `team` = '$i' ORDER BY `score` DESC";
 				$result = mysqli_query($mysqlconn, $sql);
 				if (!$result) {
-					die('<br>Error '.__LINE__.'：クエリの取得に失敗.'.mysql_error());
+					die('<br>Error '.__LINE__.'：クエリの取得に失敗.'.mysqli_error($mysqlconn));
 				}
 				// 各ステージのチーム別レコードをWhileして合計スコアを加算していく（ピク1は10倍）
 				while(${'total_row'.$i} = mysqli_fetch_assoc($result)){
@@ -40,7 +40,7 @@
 				$result = mysqli_query($mysqlconn, $sql);
 				${'row'.$i} = mysqli_fetch_assoc($result);
 				if (!$result) {
-					die('<br>Error '.__LINE__.'：クエリの取得に失敗.'.mysql_error());
+					die('<br>Error '.__LINE__.'：クエリの取得に失敗.'.mysqli_error($mysqlconn));
 				}
 				// 未定義回避
 				if(!isset(${'row'.$i}["user_name"])) ${'row'.$i}["user_name"] = "";
@@ -285,7 +285,7 @@
 				$utpssql = "SELECT * FROM `ranking` WHERE `user_name` = '$userlist1_array[$i]' AND `log` = 0 AND `stage_id` IN($imp_limstage)";
 				$utpsresult = mysqli_query($mysqlconn, $utpssql);
 				if (!$utpsresult) {
-					die('<br>Error '.__LINE__.'：クエリの取得に失敗.'.mysql_error());
+					die('<br>Error '.__LINE__.'：クエリの取得に失敗.'.mysqli_error($mysqlconn));
 				}
 				while($user_tps = mysqli_fetch_assoc($utpsresult)){
 					if($user_tps["rate"] > 499){
@@ -391,7 +391,7 @@
 				$utpsresult = mysqli_query($mysqlconn, $utpssql);
 				$utpscount = mysqli_num_rows($utpsresult);
 				if (!$utpsresult) {
-					die('<br>Error '.__LINE__.'：クエリの取得に失敗.'.mysql_error());
+					die('<br>Error '.__LINE__.'：クエリの取得に失敗.'.mysqli_error($mysqlconn));
 				}
 				while($user_tps = mysqli_fetch_assoc($utpsresult)){
 					$your_rate = $user_tps["rate"];

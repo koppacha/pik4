@@ -10,7 +10,6 @@ define('Callback', 'https://chr.mn/pik4/pik4_callback.php');
 
 //ライブラリを読み込む
 require "twitteroauth/autoload.php";
-require "ca-bundle-master/src/CaBundle.php";
 use Abraham\TwitterOAuth\TwitterOAuth;
 
 //TwitterOAuthのインスタンスを生成し、Twitterからリクエストトークンを取得する

@@ -1,16 +1,7 @@
-FROM php:7.3-apache
+FROM php:8.3-apache
 
-  # Node.js
-  ARG node_ver=14.15.1
-  ARG node_path=/usr/local/lib/nodejs
-  ARG node_file_name=node-v${node_ver}-linux-x64
-  ENV PATH ${node_path}/${node_file_name}/bin:$PATH
-  RUN curl https://nodejs.org/dist/v${node_ver}/${node_file_name}.tar.xz > ${node_file_name}.tar.xz \
-    && mkdir -p $node_path \
-    && tar xJvf ${node_file_name}.tar.xz -C $node_path
-  
   # Composer
-  ARG composer_ver=2.0.8
+  ARG composer_ver=2
   ADD https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions /usr/local/bin/
   RUN chmod +x /usr/local/bin/install-php-extensions && sync \
     && install-php-extensions @composer-${composer_ver}
@@ -18,9 +9,9 @@ FROM php:7.3-apache
   # その他パッケージ、PHP拡張
   RUN apt-get update \
     # unzip (composer create-project で必要)
-    && apt-get install -y unzip \
-    # Vim 
-    && apt-get install -y vim \
+    && apt-get install -y --no-install-recommends unzip \
+    # Vim
+    && apt-get install -y --no-install-recommends vim \
     # PHP BCMath
     && docker-php-ext-install bcmath \
     # PHP GD
@@ -28,15 +19,16 @@ FROM php:7.3-apache
     # && docker-php-ext-configure gd --with-jpeg \
     # && docker-php-ext-install -j$(nproc) gd \
     # PHP intl
-    && apt-get install -y libicu-dev \
+    && apt-get install -y --no-install-recommends libicu-dev \
     && docker-php-ext-install intl \
     # PHP PDO MySQL
     && docker-php-ext-install pdo_mysql mysqli \
     # PHP OpenSSL
-    && apt-get install -y libssl-dev openssl ssl-cert \
+    && apt-get install -y --no-install-recommends libssl-dev openssl ssl-cert \
     # mod_rewrite 有効化
     && a2enmod rewrite ssl \
-    && a2ensite default-ssl
+    && a2ensite default-ssl \
+    && rm -rf /var/lib/apt/lists/*
   
   # php.iniの追加設定
   RUN echo "file_uploads = On\n" \

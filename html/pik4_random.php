@@ -1,6 +1,7 @@
 <?php
 
 require_once('_def.php');
+mysqli_report(MYSQLI_REPORT_OFF);
 
 $back_data = '';
 $user_name = $_POST["user_name"];

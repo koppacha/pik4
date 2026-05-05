@@ -2,11 +2,10 @@
 // 各種設定
 ini_set('display_errors', 0);			// エラー表示
 ini_set( 'session.gc_maxlifetime', 7776000 );	// セッションの期限 (7,776,000＝90日）★PHP 7.2以降不使用
+mysqli_report(MYSQLI_REPORT_OFF);			// PHP 8.1以降のmysqli例外化を旧挙動に戻す
 $time_start = microtime(true);
 require "twitteroauth/autoload.php";				// Twitter連携認証ライブラリ (https://github.com/abraham/twitteroauth）
 use Abraham\TwitterOAuth\TwitterOAuth;
-require "ca-bundle-master/src/CaBundle.php";			// Ca-Bundleライブラリ
-require "glicko2/class.Glicko2Player.php";			// グリコ2レーティングライブラリ（https://github.com/Zarel/glicko2-php）
 // require "../../vendor/autoload.php";				// Composerライブラリ
 date_default_timezone_set('Asia/Tokyo');		// 標準時
 $now_time = time()+(0*24*60*60)+(0*60*60);			// 現在時刻

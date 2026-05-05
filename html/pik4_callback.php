@@ -6,10 +6,10 @@ session_start();
 
 //ライブラリを読み込む
 require "twitteroauth/autoload.php";
-require "ca-bundle-master/src/CaBundle.php";
 use Abraham\TwitterOAuth\TwitterOAuth;
 
 require_once('_def.php');
+mysqli_report(MYSQLI_REPORT_OFF);
 
 // データベースに接続
 $mysql_host = DATABASE_DOMAIN;

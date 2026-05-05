@@ -2120,7 +2120,7 @@ if (@$_POST['check_send']) {
 					$query = "SELECT * FROM `ranking` WHERE `stage_id` = '$ave_stage_id' AND `log` = 0 ORDER BY `score` DESC";
 					$result = mysqli_query($mysqlconn, $query);
 					if (!$result) {
-						die(' <br>Error '.__LINE__.'：クエリの取得に失敗.'.mysql_error());
+						die(' <br>Error '.__LINE__.'：クエリの取得に失敗.'.mysqli_error($mysqlconn));
 					}
 					while ($row = mysqli_fetch_assoc($result) ){
 						array_push($score_array, $row["score"]);

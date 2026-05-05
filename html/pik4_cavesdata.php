@@ -1,6 +1,7 @@
 <?php
 
 require_once('_def.php');
+mysqli_report(MYSQLI_REPORT_OFF);
 
 $back_data = '';
 $db	   = $_POST["db"];
