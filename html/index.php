@@ -251,32 +251,25 @@ $header_stage_title = preg_replace('/<.*?>/', '', $header_stage_title);
 	<Meta name="viewport" content="width=device-width,user-scalable=no,maximum-scale=1" />
 
 	<!--/ CDN/プラグイン等読み込み /-->
-	<link href="https://vjs.zencdn.net/7.1.0/video-js.css" rel="stylesheet">
 	<link rel="alternate" hreflang="ja" href="https://chr.mn<?php echo $_SERVER["REQUEST_URI"] ?>">
 	<!--/ <script src="https://use.fontawesome.com/1e4a6b85ab.js"></script> /-->
 	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css" integrity="sha384-oS3vJWv+0UjzBfQzYUhtDYW+Pj2yciDJxpsK1OYPAYjqT085Qq/1cq5FLXAZQ7Ay" crossorigin="anonymous">
-	<link type="text/css" rel="stylesheet" href="https://chr.mn/_css/lity.css"/>
+	<link type="text/css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lity@2.4.1/dist/lity.min.css" integrity="sha384-8dUK5+qqFpDdGh1r3G9M/QnlmA9//xnPJAGLZXApB39+C59hJfrf0iiuqdz2Jn8r" crossorigin="anonymous"/>
 	<link type="text/css" rel="stylesheet" href="https://chr.mn/_css/font-awesome-animation.min.css"/>
 	<link type="text/css" rel="stylesheet" href="https://chr.mn/_css/grad.css"/>
-	<link type="text/css" rel="stylesheet" href="https://chr.mn/_js/tooltipster/dist/css/tooltipster.bundle.min.css" />
-	<link type="text/css" rel="stylesheet" href="https://code.jquery.com/ui/1.10.3/themes/cupertino/jquery-ui.min.css" async />
-	<script type="text/javascript" charset="UTF-8" src="https://code.jquery.com/jquery-1.10.0.min.js"></script>
-	<script type="text/javascript" charset="UTF-8" src="https://code.jquery.com/ui/1.10.3/jquery-ui.min.js"></script>
-	<script type="text/javascript" charset="UTF-8" src="https://cdn.jsdelivr.net/gh/fengyuanchen/compressorjs/dist/compressor.min.js"></script>
-	<script type="text/javascript" charset="UTF-8" src="https://chr.mn/_js/lity.min.js"></script>
-	<script type="text/javascript" charset="UTF-8" src="https://chr.mn/_js/jquery.easing.1.3.js" async></script>
-	<script type="text/javascript" charset="UTF-8" src="https://chr.mn/_js/jquery.slidein.js"></script>
-	<script type="text/javascript" charset="UTF-8" src="https://chr.mn/_js/tooltipster/dist/js/tooltipster.bundle.min.js"></script>
-	<script type="text/javascript" charset="UTF-8" src="https://chr.mn/_js/jquery.tablesorter.min.js"></script>
-	<script type="text/javascript" charset="UTF-8" src="https://chr.mn/_js/jquery.metadata.js" async></script>
-	<script type="text/javascript" charset="UTF-8" src="https://chr.mn/_js/chame.js" async></script>
-	<!--/ <script type="text/javascript" charset="UTF-8" src="https://chr.mn/_js/glottologist.min.js"></script> /-->
+	<link type="text/css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tooltipster@4.2.8/dist/css/tooltipster.bundle.min.css" integrity="sha384-ioTDa6my5Uvuqn2xw3AoESoCr9OV+ayVZRpEZxVFjQ6+ElYZgxy+hMb/G2TDrQsC" crossorigin="anonymous" />
+	<script type="text/javascript" charset="UTF-8" src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+	<script type="text/javascript" charset="UTF-8" src="https://cdn.jsdelivr.net/npm/compressorjs@1.4.0/dist/compressor.min.js" integrity="sha384-n/kbOYm8vppZLWf5VD6c5zRX5OxjlNSbUMkBxCmhjEmbQ4Sbg4fpANn+2lGd50Iu" crossorigin="anonymous"></script>
+	<script type="text/javascript" charset="UTF-8" src="https://cdn.jsdelivr.net/npm/lity@2.4.1/dist/lity.min.js" integrity="sha384-hZmN0ZTTrSmSDK7dtXZEPJ1KpQRpEWvWHEaF9odrg2ijOV6zSGULxjmTw5Pd4yjm" crossorigin="anonymous"></script>
+	<script type="text/javascript" charset="UTF-8" src="https://cdn.jsdelivr.net/npm/jquery.easing@1.4.1/jquery.easing.min.js" integrity="sha384-leGYpHE9Tc4N9OwRd98xg6YFpB9shlc/RkilpFi0ljr3QD4tFoFptZvgnnzzwG4Q" crossorigin="anonymous"></script>
+	<script type="text/javascript" charset="UTF-8" src="https://cdn.jsdelivr.net/npm/tooltipster@4.2.8/dist/js/tooltipster.bundle.min.js" integrity="sha384-yTUGQ6VrDk5dutziag4wpU1WpSw9L5QgkEd1Zhz+NAFo0ozEIGBO65AOLXX94IX7" crossorigin="anonymous"></script>
+	<script type="text/javascript" charset="UTF-8" src="https://cdn.jsdelivr.net/npm/tablesorter@2.32.0/dist/js/jquery.tablesorter.min.js" integrity="sha384-ArwQRauoLx1SFi62tbVaz0/5G73uk4P9LSFlRxe0JBRcw1DuzgAFIt0EG8XNtHXp" crossorigin="anonymous"></script>
 	<link href="https://fonts.googleapis.com/css?family=Asul|Audiowide|Josefin+Sans:400,700|Julius+Sans+One|Merriweather+Sans|Quicksand:400,700|Rajdhani:400,700|Reem+Kufi|Iceland|Geo|Play|Changa|Press+Start+2P|Alef|Hammersmith+One|Josefin+Slab" rel="stylesheet" async>
 	<link href="https://fonts.googleapis.com/earlyaccess/sawarabigothic.css" rel="stylesheet" async />
 
 	<?php if($mysql_mode === 1): ?>
 	<link rel='stylesheet' id='default-css'  href='https://chr.mn/pik4/pik4.min.css' type='text/css' media='all' />
-	<script type="text/javascript" src="https://chr.mn/pik4/pik4.min.js" charset="UTF-8"></script>
+	<script type="text/javascript" src="./pik4.min.js" charset="UTF-8"></script>
 	<?php endif ?>
 
 	<?php if($mysql_mode === 0): ?>
@@ -382,31 +375,8 @@ require_once('pik4_menu.php'); // メニュー画面読み込み
 require_once('pik4_form.php'); // フォーム画面読み込み
 ?>
 <!--/ フッターで読み込むjavascript /-->
-	<script src="https://vjs.zencdn.net/7.1.0/video.js"></script>
-	<script src="https://unpkg.com/glottologist"></script>
+	<script src="./pik4-i18n.js"></script>
 	<script>
-		const glot = new Glottologist();
-
-		//JSONファイルの読み込み
-		glot.import("lang.json").then(() => {
-		glot.render();
-		})
-		/**
-		 **言語切り替え用のイベント処理
-		**/
-		const ja = document.getElementById('ja');
-		const en = document.getElementById('en');
-
-		ja.addEventListener('click', e => {
-		e.preventDefault();
-		glot.render('ja');
-		});
-
-		en.addEventListener('click', e => {
-		e.preventDefault()
-		glot.render('en');
-		});
-
 		// 定期実行する関数（第18回開催中は毎秒取得する（通常時の発動条件→if($refleshmode == 2)
         setInterval(function(){
             getarea18();

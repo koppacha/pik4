@@ -1836,7 +1836,7 @@ if($page_type != 1 and $page_type != 6 and $page_type != 13 and $page_type != 16
 
 if($page_type == 20){
 	if(strpos($unique_data["pic_file"], 'mp4')){
-		echo '<video id="my-video" style="margin:0 auto;" class="video-js" controls preload="auto" width="720" data-setup="{}">
+		echo '<video id="my-video" style="margin:0 auto;max-width:100%;" controls preload="auto" width="720">
 		<source src="../_img/pik4/uploads/'.$unique_data["pic_file"].'" type="video/mp4"></video>';
 	}
 	echo ' <br>';

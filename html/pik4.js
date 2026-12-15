@@ -372,23 +372,7 @@ $(function(){
 	},99999);
 });
 
-// ツールチップを表示するjQuery
-$(function() {
-	$('.rtd_tooltip').tooltip({
-		position:{
-			my: 'left top',
-			at:'left bottom+5px',
-			collision: 'none'
-		},
-		show:{
-			effect: 'drop',
-			direction:'up',
-			delay: '0',
-			duration: '0'
-		},
-		hide:false
-	});
-});
+// ツールチップはブラウザ標準の title 属性で表示する。
 // IDを表示
 function id_tooltip( unique_id ){
 	var id = "id-"+unique_id;
@@ -1402,19 +1386,6 @@ function CDT3(){
 	var timer = new CountdownTimer('CDT3',tl,'(発売しました)');
 	timer.countDown();
 }
-// ブロック要素のスライド表示 参考：https://zxcvbnmnbvcxz.com/tips-jquery-slidein/
-$(function(){
-	$('#pickup_stage').slidein({
-		intval: 1500,
-		speed: 1000,
-		vertical: 0,
-		horizontal: 500,
-		ease: 'easeInCubic',
-		pointer: false,
-		auto: true,
-		reverse: false
-	});
-});
 // エリア争奪戦専用ツールチップ 参考：http://iamceege.github.io/tooltipster/#demos
 $(document).ready(function() {
 	$('.tooltip').tooltipster(
@@ -1440,7 +1411,7 @@ $(document).ready(function()
 $(function() {
   var offsetY = -10;
   var time = 500;
-  $('a[href^=#]').click(function() {
+  $('a[href^="#"]').click(function() {
     var target = $(this.hash);
     if (!target.length) return ;
     var targetY = target.offset().top+offsetY;

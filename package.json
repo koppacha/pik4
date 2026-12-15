@@ -1,0 +1,14 @@
+{
+  "name": "pik4-frontend-dependencies",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "jquery": "3.7.1",
+    "lity": "2.4.1",
+    "tooltipster": "4.2.8",
+    "tablesorter": "2.32.0",
+    "jquery.easing": "1.4.1",
+    "compressorjs": "1.4.0"
+  },
+  "description": "Fixed versions of the browser libraries loaded by the PHP templates."
+}

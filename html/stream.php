@@ -43,7 +43,7 @@ if($stage_id > 100000){
 <html>
         <head>
                 <title>ピクチャレ大会 ランダムセレクトステージチャレンジ</title>
-                <script type="text/javascript" charset="UTF-8" src="https://code.jquery.com/jquery-1.10.0.min.js"></script>
+                <script type="text/javascript" charset="UTF-8" src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
         </head>
         <script>
                 // ページ読み込み時に実行
